@@ -1,0 +1,30 @@
+{
+  "name": "game-sale-strapi",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "seed": "cross-env SEED_DATABASE=true strapi develop --no-build-admin --no-watch-admin",
+    "catalog:migrate": "node scripts/migrate-catalog-to-strapi.js"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.46.0",
+    "@strapi/strapi": "5.46.0",
+    "better-sqlite3": "11.8.1",
+    "cross-env": "7.0.3",
+    "esbuild": "^0.28.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.4.1"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x",
+    "npm": ">=8.0.0"
+  },
+  "strapi": {
+    "uuid": "game-sale-next-local"
+  }
+}

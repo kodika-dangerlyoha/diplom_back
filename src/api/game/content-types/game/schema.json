@@ -1,0 +1,184 @@
+{
+  "kind": "collectionType",
+  "collectionName": "games",
+  "info": {
+    "singularName": "game",
+    "pluralName": "games",
+    "displayName": "Game"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "shortDescription": {
+      "type": "text"
+    },
+    "price": {
+      "type": "decimal",
+      "default": 0
+    },
+    "oldPrice": {
+      "type": "decimal",
+      "default": 0
+    },
+    "discountPercent": {
+      "type": "integer",
+      "default": 0
+    },
+    "releaseDate": {
+      "type": "date"
+    },
+    "steamUrl": {
+      "type": "string"
+    },
+    "steamAppId": {
+      "type": "string"
+    },
+    "coverImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coverImageUrl": {
+      "type": "string"
+    },
+    "headerImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "headerImageUrl": {
+      "type": "string"
+    },
+    "mainCapsuleUrl": {
+      "type": "string"
+    },
+    "libraryCapsuleUrl": {
+      "type": "string"
+    },
+    "screenshots": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "screenshotsUrls": {
+      "type": "json"
+    },
+    "trailerUrl": {
+      "type": "string"
+    },
+    "microTrailerUrl": {
+      "type": "string"
+    },
+    "topImgParalaxBlockImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "topImgParalaxBlockImageUrl": {
+      "type": "string"
+    },
+    "libraryHeroUrl": {
+      "type": "string"
+    },
+    "bannerVertUrl": {
+      "type": "string"
+    },
+    "genres": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::genre.genre",
+      "inversedBy": "games"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "games"
+    },
+    "platforms": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::platform.platform",
+      "inversedBy": "games"
+    },
+    "developer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::developer.developer",
+      "inversedBy": "games"
+    },
+    "publisher": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::publisher.publisher",
+      "inversedBy": "games"
+    },
+    "series": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::game-series.game-serie",
+      "inversedBy": "games"
+    },
+    "dlcs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::dlc.dlc",
+      "mappedBy": "game"
+    },
+    "editions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::edition.edition",
+      "mappedBy": "game"
+    },
+    "rating": {
+      "type": "decimal",
+      "default": 0
+    },
+    "isDiscounted": {
+      "type": "boolean",
+      "default": false
+    },
+    "isFeatured": {
+      "type": "boolean",
+      "default": false
+    },
+    "statussing": {
+      "type": "enumeration",
+      "required": false,
+      "enum": [
+        "new",
+        "expected",
+        "ourChoice"
+      ]
+    },
+    "systemRequirements": {
+      "type": "json"
+    },
+    "languageSupport": {
+      "type": "json"
+    }
+  }
+}
